@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NeKolesa — учебный каталог автомобилей Астаны">
+  <title>NeKolesa.kz — автомобили в Астане</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">ne<span>kolesa</span><small>.kz</small></a>
+      <nav aria-label="Разделы">
+        <button id="catalog-link" class="nav-link active">Автомобили</button>
+        <button id="favorites-link" class="nav-link">Избранное <span id="favorite-count">0</span></button>
+      </nav>
+      <span class="location"><span class="location-dot"></span> Астана</span>
+      <button id="add-listing" class="button primary">+ Подать объявление</button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">АСТАНА · ПРЕМИУМ И БИЗНЕС-КЛАСС</p>
+        <h1>Твой город.<br>Твой автомобиль.</h1>
+        <p>От элегантных бизнес-седанов до ярких спорткаров. Найди автомобиль по душе.</p>
+      </div>
+      <div class="hero-image" role="img" aria-label="Автомобиль в городе"></div>
+    </section>
+    <section class="filter-panel" aria-label="Фильтры автомобилей">
+      <form id="filter-form">
+        <div class="form-grid">
+          <label>Марка<select id="brand" name="brand"><option value="">Все марки</option><option value="BMW">BMW</option><option value="Mercedes-Benz">Mercedes-Benz</option><option value="Audi">Audi</option><option value="Porsche">Porsche</option><option value="Volvo">Volvo</option><option value="Lexus">Lexus</option><option value="Genesis">Genesis</option><option value="Hongqi">Hongqi</option><option value="Ford">Ford</option></select></label>
+          <label>Кузов<select id="body-type" name="body"><option value="">Все типы</option><option value="sedan">Седан</option><option value="suv">Кроссовер / SUV</option><option value="liftback">Лифтбек</option><option value="convertible">Кабриолет</option></select></label>
+          <label>Коробка<select id="transmission" name="transmission"><option value="">Любая</option><option value="automatic">Автомат</option><option value="manual">Механика</option></select></label>
+          <label>Цена до, ₸<input id="max-price" type="number" min="0" step="100000" placeholder="Любая"></label>
+          <label>Год от<select id="year-from"><option value="">Любой</option><option value="2018">2018</option><option value="2020">2020</option><option value="2022">2022</option><option value="2024">2024</option></select></label>
+        </div>
+        <div class="filter-bottom">
+          <div class="search-field"><span aria-hidden="true">⌕</span><input id="search-input" placeholder="Например, Panamera" aria-label="Поиск модели"></div>
+          <button type="button" id="reset-button" class="button secondary">Сбросить</button>
+          <button type="submit" id="search-button" class="button primary">Показать автомобили</button>
+        </div>
+      </form>
+    </section>
+    <section class="results" aria-label="Автомобили">
+      <div class="results-heading">
+        <div><h2 id="results-title">Автомобили в Астане</h2><p id="results-count" aria-live="polite">Загрузка объявлений…</p></div>
+        <label class="sort">Сортировка <select id="sort"><option value="default">По умолчанию</option><option value="price-asc">Сначала дешевле</option><option value="price-desc">Сначала дороже</option><option value="year-desc">Сначала новее</option></select></label>
+      </div>
+      <div id="loading" class="loading" role="status"><span class="spinner"></span> Загружаем автомобили…</div>
+      <div id="car-list" class="car-grid"></div>
+    </section>
+  </main>
+  <footer class="container footer"><span>© NeKolesa.kz · Астана</span><span>Учебный каталог · Объявления демонстрационные</span></footer>
+  <dialog id="car-dialog">
+    <div id="car-details"></div>
+    <button id="close-details" class="close-button" aria-label="Закрыть">×</button>
+  </dialog>
+  <dialog id="listing-dialog">
+    <form id="listing-form" class="dialog-form">
+      <h2>Новое объявление</h2>
+      <label>Марка и модель<input id="listing-name" required placeholder="BMW 530i"></label>
+      <label>Цена, ₸<input id="listing-price" type="number" min="1" required></label>
+      <label>Год выпуска<input id="listing-year" type="number" min="1980" max="2026" required></label>
+      <label>Кузов<select id="listing-body"><option value="sedan">Седан</option><option value="suv">Кроссовер / SUV</option><option value="liftback">Лифтбек</option><option value="convertible">Кабриолет</option></select></label>
+      <p>Объявление сохранится только в этом браузере.</p>
+      <div class="dialog-actions"><button id="cancel-listing" type="button" class="button secondary">Отмена</button><button id="publish-listing" type="submit" class="button primary">Опубликовать</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
